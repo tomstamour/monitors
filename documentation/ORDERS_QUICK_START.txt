@@ -1,0 +1,51 @@
+================================================================================
+ORDERS MONITOR - QUICK START GUIDE
+================================================================================
+
+BASIC USAGE:
+  ./Orders_monitor.py --account cash1              # Default: 24 hours history
+  ./Orders_monitor.py --account margin             # Live margin account
+  ./Orders_monitor.py --account paper              # Paper trading account
+
+WITH OPTIONS:
+  ./Orders_monitor.py --account cash1 --past-time 48      # 48 hours history
+  ./Orders_monitor.py --account cash1 --interval 5        # 5 second refresh
+  ./Orders_monitor.py --account cash1 --past-time 168     # Max: 7 days
+
+LAUNCHER SCRIPT:
+  ./run_orders_monitor.sh --account cash1
+
+WHAT IT DISPLAYS:
+  ✓ Open Orders         - Currently active orders
+  ✓ Completed Orders    - Filled/cancelled in last X hours
+  ✓ Executions          - Fill details with commission & P&L
+
+ACCOUNT PROFILES:
+  cash1   → U18283054 (Live Cash)    Port 4001, ClientID 205
+  margin  → U22541307 (Live Margin)  Port 4001, ClientID 206
+  paper   → DUK106239 (Paper)        Port 4002, ClientID 207
+
+TIME WINDOW OPTIONS:
+  --past-time 1      → Last hour
+  --past-time 24     → Last day (default)
+  --past-time 48     → Last 2 days
+  --past-time 168    → Last 7 days (maximum)
+
+STOP MONITORING:
+  Press Ctrl+C
+
+REQUIREMENTS:
+  ✓ IB Gateway or TWS running
+  ✓ API enabled in IB settings
+  ✓ Python packages: ib_insync, pandas, tabulate
+
+TROUBLESHOOTING:
+  Connection refused → Check IB Gateway is running
+  No orders shown    → Increase --past-time value
+  Client ID conflict → Stop other scripts or use different account profile
+
+MORE HELP:
+  ./Orders_monitor.py --help
+  cat ORDERS_MONITOR_README.md
+
+================================================================================
